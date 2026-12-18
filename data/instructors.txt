@@ -1,3 +1,3 @@
-I01 | Dr. Ahmet Yilmaz
+I01 | Dr. Ahmet Yilmaz |
 I02 | Dr. Ayse Demir | MON 09:00-12:00
 I03 | Dr. Mehmet Kaya | FRI 09:00-12:00
