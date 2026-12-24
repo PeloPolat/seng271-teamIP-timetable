@@ -1,1 +1,2 @@
-
+# Example Special scheduling requests
+SENG201|THEORY|TUE|09:00|B103

@@ -14,14 +14,16 @@ public class ConsoleUI {
    System.out.println("4. View unscheduled sessions");
    System.out.println("5. Save report");
    System.out.println("6. Save classroom request draft");
+   System.out.println("7. Manually edit timetable");
    System.out.println("0. Exit");
    System.out.print("Choice: ");
 
-   String c = input.nextLine().trim();
+   String choice = input.nextLine().trim();
 
-   switch (c) {
+   switch (choice) {
     case "1":
      data.load();
+     timetable = null;
      System.out.println("Loaded " + data.courses.size()
              + " courses, " + data.rooms.size()
              + " rooms, and " + data.instructors.size()
@@ -31,7 +33,7 @@ public class ConsoleUI {
 
     case "2":
      if (data.courses.isEmpty()) {
-      System.out.println("Please load input data first (option 1).");
+      System.out.println("Please load input data first.");
      } else {
       timetable = new Scheduler().generate(data);
       System.out.println("Scheduled: " + timetable.assignments.size()
@@ -46,7 +48,12 @@ public class ConsoleUI {
      } else {
       System.out.print("Enter year group (1-4): ");
       try {
-       timetable.print(Integer.parseInt(input.nextLine()));
+       int year = Integer.parseInt(input.nextLine());
+       if (year < 1 || year > 4) {
+        System.out.println("Invalid year group.");
+       } else {
+        timetable.print(year);
+       }
       } catch (NumberFormatException e) {
        System.out.println("Invalid year group.");
       }
@@ -77,13 +84,84 @@ public class ConsoleUI {
      }
      break;
 
+    case "7":
+     editTimetable();
+     break;
+
     case "0":
      return;
 
     default:
      System.out.println("Invalid menu option.");
-     break;
    }
+  }
+ }
+
+ private void editTimetable() {
+  if (timetable == null || timetable.assignments.isEmpty()) {
+   System.out.println("Generate a timetable first.");
+   return;
+  }
+
+  for (int i = 0; i < timetable.assignments.size(); i++) {
+   System.out.println((i + 1) + ". " + timetable.assignments.get(i));
+  }
+
+  try {
+   System.out.print("Select assignment number: ");
+   int index = Integer.parseInt(input.nextLine()) - 1;
+
+   if (index < 0 || index >= timetable.assignments.size()) {
+    System.out.println("Invalid assignment number.");
+    return;
+   }
+
+   Assignment old = timetable.assignments.get(index);
+
+   System.out.print("New day (1=MON, 2=TUE, 3=WED, 4=THU, 5=FRI): ");
+   int day = Integer.parseInt(input.nextLine()) - 1;
+
+   System.out.print("New start hour (9-16): ");
+   int hour = Integer.parseInt(input.nextLine());
+
+   System.out.print("New room ID: ");
+   String roomId = input.nextLine().trim();
+
+   Room newRoom = null;
+   for (Room room : data.rooms) {
+    if (room.id.equalsIgnoreCase(roomId)) {
+     newRoom = room;
+     break;
+    }
+   }
+
+   if (newRoom == null) {
+    System.out.println("Room not found.");
+    return;
+   }
+
+   TimeSlot newSlot = new TimeSlot(day, hour, old.session.duration);
+   timetable.assignments.remove(index);
+
+   ConstraintChecker checker = new ConstraintChecker();
+
+   if (checker.canPlace(
+           old.session,
+           newRoom,
+           newSlot,
+           timetable.assignments,
+           data.instructors)) {
+
+    timetable.assignments.add(
+            new Assignment(old.session, newRoom, newSlot));
+    System.out.println("Assignment updated successfully.");
+   } else {
+    timetable.assignments.add(index, old);
+    System.out.println("Change rejected: scheduling conflict or invalid room/time.");
+   }
+
+  } catch (NumberFormatException e) {
+   System.out.println("Please enter valid numbers.");
   }
  }
 }
