@@ -18,7 +18,7 @@ public class DataLoader {
         fixedRequests.clear();
 
 // Load instructors
-        for (String[] r : records("data/instructors.txt", "\\|", 3)) {
+        for (String[] r : recordsFlexible("data/instructors.txt", "\\|", 3, 4)) {
             try {
                 if (r[0].isBlank() || r[1].isBlank())
                     throw new IllegalArgumentException();
@@ -29,11 +29,12 @@ public class DataLoader {
                 }
 
                 List<String> unavailable = r[2].isBlank()
-                        ? List.of()
-                        : Arrays.asList(r[2].split(";"));
+                        ? List.of() : Arrays.asList(r[2].split(";"));
+                List<String> preferred = r.length < 4 || r[3].isBlank()
+                        ? List.of() : Arrays.asList(r[3].split(";"));
 
                 instructors.put(r[0],
-                        new Instructor(r[0], r[1], unavailable));
+                        new Instructor(r[0], r[1], unavailable, preferred));
 
             } catch (Exception e) {
                 warnings.add("Invalid instructor record: " + Arrays.toString(r));
@@ -43,7 +44,7 @@ public class DataLoader {
 // Load rooms
         Set<String> roomIds = new HashSet<>();
 
-        for (String[] r : records("data/rooms.csv", ",", 3)) {
+        for (String[] r : recordsFlexible("data/rooms.csv", ",", 3, 4)) {
             try {
                 String id = r[0];
                 String type = r[1].toUpperCase();
@@ -59,7 +60,9 @@ public class DataLoader {
                     continue;
                 }
 
-                rooms.add(new Room(id, type, capacity));
+                List<String> unavailable = r.length < 4 || r[3].isBlank()
+                        ? List.of() : Arrays.asList(r[3].split(";"));
+                rooms.add(new Room(id, type, capacity, unavailable));
 
             } catch (Exception e) {
                 warnings.add("Invalid room record: " + Arrays.toString(r));
@@ -110,13 +113,56 @@ public class DataLoader {
                         r[4].isBlank())
                     throw new IllegalArgumentException();
 
-                String key = r[0] + "|" + r[1].toUpperCase();
+                String courseCode = r[0];
+                Course requestedCourse = courses.stream()
+                        .filter(c -> c.code.equalsIgnoreCase(courseCode))
+                        .findFirst().orElse(null);
+                if (requestedCourse == null) throw new IllegalArgumentException("Unknown course");
+                boolean labRequest = r[1].equalsIgnoreCase("LAB");
+                if ((labRequest && requestedCourse.labHours <= 0) ||
+                        (!labRequest && requestedCourse.theoryHours <= 0))
+                    throw new IllegalArgumentException("Requested session does not exist");
+                Room requestedRoom = rooms.stream()
+                        .filter(room -> room.id.equalsIgnoreCase(r[4]))
+                        .findFirst().orElse(null);
+                String expectedType = labRequest ? "LABORATORY" : "CLASSROOM";
+                if (requestedRoom == null || !requestedRoom.type.equalsIgnoreCase(expectedType) ||
+                        requestedRoom.capacity < requestedCourse.students)
+                    throw new IllegalArgumentException("Requested room is missing or unsuitable");
+                int requestedHour = Integer.parseInt(r[3].substring(0, 2));
+                int duration = labRequest ? requestedCourse.labHours : requestedCourse.theoryHours;
+                if (requestedHour < 9 || requestedHour + duration > 17)
+                    throw new IllegalArgumentException("Requested time is outside working hours");
+                String key = courseCode + "|" + r[1].toUpperCase();
+                if (fixedRequests.containsKey(key)) throw new IllegalArgumentException("Duplicate request");
                 fixedRequests.put(key, r);
 
             } catch (Exception e) {
                 warnings.add("Invalid fixed request: " + Arrays.toString(r));
             }
         }
+    }
+
+
+    private List<String[]> recordsFlexible(String file, String delimiter, int min, int max) {
+        List<String[]> result = new ArrayList<>();
+        try {
+            int lineNo = 0;
+            for (String line : Files.readAllLines(Path.of(file))) {
+                lineNo++;
+                if (line.isBlank() || line.startsWith("#")) continue;
+                String[] r = line.split(delimiter, -1);
+                if (r.length < min || r.length > max) {
+                    warnings.add(file + ":" + lineNo + " expected " + min + " or " + max + " fields");
+                    continue;
+                }
+                for (int i = 0; i < r.length; i++) r[i] = r[i].trim();
+                result.add(r);
+            }
+        } catch (IOException e) {
+            warnings.add("Could not read " + file + ": " + e.getMessage());
+        }
+        return result;
     }
 
     private List<String[]> records(String file, String delimiter, int count) {

@@ -6,11 +6,11 @@
 |---|---|---|
 | `src/` | Complete Java source code | Yes |
 | `data/` | Required input datasets | Yes |
-| `docs/requirements/SRS-final.pdf` | Final SRS | Yes — add full names and repository URL on cover |
-| `docs/design/SDD-final.pdf` | Final SDD | Yes — add full names and repository URL on cover |
+| `docs/requirements/SRS-final.pdf` | Final SRS | Yes — repository URL included; confirm full names on cover |
+| `docs/design/SDD-final.pdf` | Final SDD | Yes — repository URL included; confirm full names on cover |
 | `docs/design/class-diagram.png` | UML class diagram | Yes |
 | `docs/design/scheduling-flowchart.png` | Scheduling algorithm flowchart | Yes |
-| `docs/testing/Test-Results.pdf` | Manual / verification test results | Yes — reflects 9 automated and 6 interactive checks |
+| `docs/testing/Test-Results.pdf` | Manual / verification test results | Yes — reflects 17 repeatable checks; interactive scenarios remain for demonstration |
 | `output/timetable.txt` | Sample generated timetable | Yes |
 | `output/timetable.csv` | Sample generated timetable CSV | Yes |
 | `output/classroom-request.txt` | Example classroom request draft | Yes; sample dataset has no room-failure, so inspect with an approved failure fixture |

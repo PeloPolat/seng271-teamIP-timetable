@@ -1,24 +1,20 @@
 # Code Version Notes — teamIP
 
-These notes are prepared for the GitHub Releases required by the SENG 271 deliverable map. The supplied ZIP contained a working-tree snapshot but no `.git` history, so it does not contain the original commits needed to recreate historical `code-v5` and `code-v6` tags. Do not create fake historical tags from this final snapshot.
+This file summarizes the final source snapshot. It does not recreate or claim historical commits or releases.
 
-## Code v5 — scheduler and constraints
-- Added mandatory fixed-time request processing before ordinary sessions.
-- Added required-room requests for individual theory/lab sessions.
-- Added room unavailable periods and instructor preferred periods to the input model.
-- Extended hard-constraint checks for room availability and retained instructor, room, year-group, working-hour, capacity and room-type checks.
-- Added preference-aware candidate ordering and warnings for soft-constraint violations / year-group gaps.
+## Final implementation
 
-## Code v6 — coordinator operations and outputs
-- Added manual assignment modification with hard-constraint revalidation.
-- Added assignment removal and unscheduled-session tracking.
-- Added TXT and CSV timetable export.
-- Improved classroom-request email draft generation; the application saves a draft and does not send email.
-- Added a repeatable Java verification program under `tests/`.
+- Reads course, instructor, room and mandatory fixed-request files.
+- Supports optional instructor preferred periods and room unavailable periods.
+- Validates records and reports malformed/duplicate/unknown references as warnings.
+- Creates theory and laboratory sessions and processes mandatory fixed requests before ordinary sessions.
+- Checks working hours, instructor and room availability, room type/capacity, and instructor/room/year-group conflicts.
+- Searches alternative valid time/room candidates for ordinary sessions and applies a preference/gap scoring heuristic.
+- Reports unscheduled sessions with reason text.
+- Supports manual assignment move/change-room and removal, with hard-constraint revalidation; mandatory fixed-request sessions are protected.
+- Exports TXT and CSV timetable reports and saves a classroom-request draft without sending it.
+- Includes `tests/ProjectVerification.java` and a manual demonstration plan.
 
-## Final — submission package
-- Updated README execution and input-format instructions.
-- Added final SRS, SDD, class diagram, scheduling flowchart and test results.
-- Verification run on the supplied dataset: 9 automated checks passed; special-request and interactive edit scenarios were also exercised manually during preparation.
+## Verification
 
-Before publishing each Release, both team members must review these notes, verify the corresponding code snapshot, and add their own commits. Update the notes if the team makes further changes.
+The command in README.md was run against this source snapshot. The latest repeatable result was 17 passed, 0 failed. Interactive scenarios are separately listed in `docs/testing/MANUAL-TEST-PLAN.md` and must be demonstrated by the team before claiming them as completed.

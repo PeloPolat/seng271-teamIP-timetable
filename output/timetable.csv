@@ -1,0 +1,12 @@
+status,course_code,course_title,year,session_type,day,start,end,room,room_type,students,instructor,reason
+SCHEDULED,"SENG201","Object-Oriented Programming",2,THEORY,TUE,9:00,12:00,"B103","CLASSROOM",55,"I02",
+SCHEDULED,"SENG101","Introduction to Programming",1,THEORY,MON,9:00,12:00,"B103","CLASSROOM",70,"I01",
+SCHEDULED,"SENG102","Computer Fundamentals",1,THEORY,MON,12:00,14:00,"B102","CLASSROOM",45,"I02",
+SCHEDULED,"SENG102","Computer Fundamentals",1,LAB,MON,14:00,16:00,"B202","LABORATORY",45,"I02",
+SCHEDULED,"SENG201","Object-Oriented Programming",2,LAB,TUE,12:00,14:00,"B204","LABORATORY",55,"I02",
+SCHEDULED,"SENG202","Data Structures",2,THEORY,MON,9:00,12:00,"B101","CLASSROOM",40,"I03",
+SCHEDULED,"SENG202","Data Structures",2,LAB,MON,12:00,14:00,"B202","LABORATORY",40,"I03",
+SCHEDULED,"SENG301","Software Engineering",3,THEORY,MON,12:00,15:00,"B101","CLASSROOM",35,"I01",
+SCHEDULED,"SENG302","Database Systems",3,THEORY,MON,15:00,17:00,"B101","CLASSROOM",30,"I03",
+SCHEDULED,"SENG302","Database Systems",3,LAB,TUE,9:00,11:00,"B202","LABORATORY",30,"I03",
+SCHEDULED,"SENG401","Project Management",4,THEORY,TUE,14:00,17:00,"B101","CLASSROOM",25,"I02",
