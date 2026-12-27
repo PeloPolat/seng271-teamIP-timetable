@@ -1,6 +1,6 @@
 # Checkpoint 3 release verification
 
-The documentation revision covers Java source 658f17c. Both team members should review the changes and the AI-use tables. Confirm the course announcement and provide the live demonstration.
+The documentation revision covers the menu 6 email preview revision. Both team members should review the changes and the AI-use tables. Confirm the course announcement and provide the live demonstration.
 
 1. Run the commands in README.md on a clean copy. Expect 24 automated passes. Check the separate MT-16 limitation in Test-Results.pdf.
 2. Review the correct files in docs/requirements, docs/design and docs/testing. The SDD belongs in docs/design.

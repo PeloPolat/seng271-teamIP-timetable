@@ -89,8 +89,8 @@ public class ProjectVerification {
         Session noRoom = new Session(theoryCourse, false, 1);
         shortage.unscheduled.add(noRoom);
         shortage.unscheduledReasons.put(noRoom, "No room of the required type and capacity is available.");
-        new EmailDraftGenerator().saveDraft(shortage);
-        String draft = Files.readString(Path.of("output/classroom-request.txt"));
+        EmailDraftGenerator generator = new EmailDraftGenerator();
+        String draft = generator.draft(noRoom, generator.suggest(noRoom, shortage, data));
         check("TC-19 includes course and student count in the room request", draft.contains(theoryCourse.code)
                 && draft.contains(String.valueOf(theoryCourse.students)));
         check("TC-20 includes room type and a requested-time field", draft.contains("Required room:")
@@ -117,8 +117,6 @@ public class ProjectVerification {
             Files.writeString(constraintsPath, originalConstraints);
         }
 
-        // Restore the ordinary sample-data output after the isolated shortage-draft fixture.
-        new EmailDraftGenerator().saveDraft(timetable);
         System.out.println("\nRESULT: " + passed + " passed, " + failed + " failed.");
         if (failed > 0) System.exit(1);
     }

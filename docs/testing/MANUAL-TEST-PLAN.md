@@ -1,6 +1,6 @@
 # Console test plan and results
 
-SENG 271 / teamIP · 27 December 2026 · Source `658f17c`
+SENG 271 / teamIP · 27 December 2026 · Email revision
 
 Start each case on a disposable copy. Use menu 1 then 2 before edits and exports. Each space in the input sequence denotes Enter. Recheck session indices before editing a changed dataset. The logs in evidence/ were produced by scripted console replays. Test-Results.pdf identifies separately observed manual actions.
 
@@ -11,7 +11,7 @@ Start each case on a disposable copy. Use menu 1 then 2 before edits and exports
 | MT-03 | 3 → 1, 2, 3 or 4 | Filter by year | Each view contained its own cohort. Year 2 had four entries. | PASS | [output](evidence/baseline.txt) |
 | MT-04 | 4 | Show the empty state | No unscheduled sessions. MT-06 also checks the non-empty case. | PASS | [output](evidence/baseline.txt) |
 | MT-05 | 5 | Write TXT and CSV | Both timetable files were written under output/. | PASS | [output](evidence/baseline.txt) |
-| MT-06 | 6 with B204 at 50 | Identify a room shortage | 10 scheduled. SENG201 LAB needs 55 seats for 2 h. Draft lists the lab and requested-time field. No email sent. | PASS | [output](evidence/shortage.txt) |
+| MT-06 | 6 → 1 → y (B204 at 50) | Identify a room shortage | 10 scheduled. SENG201 LAB needs 55 seats for 2 h. Preview and saved file show Tue 15:00–17:00. No email sent. | PASS | [output](evidence/shortage.txt) |
 | MT-07 | 7 7 1 3 10 B202 | Accept a free slot | Year 2 showed SENG202 LAB on Wed 10:00–12:00 in B202. | PASS | [output](evidence/moves.txt) |
 | MT-08 | 7 7 1 1 10 B202 | Reject theory overlap | Rejected. Year 2 retained Mon 12:00–14:00 in B202. | PASS | [output](evidence/moves.txt) |
 | MT-09 | 7 7 2 then 4 | Return removed block | SENG202 LAB listed as removed manually by coordinator. | PASS | [output](evidence/remove.txt) |
@@ -25,7 +25,7 @@ Start each case on a disposable copy. Use menu 1 then 2 before edits and exports
 
 ## Temporary input changes
 
-- MT-06 changes the capacity of B204 from 80 to 50 in data/rooms.csv. Use menu 4 and 6 and inspect the generated text.
+- MT-06 changes the capacity of B204 from 80 to 50 in data/rooms.csv. Enter 4, 6, 1, y. Inspect the saved draft. Repeat with n to decline saving.
 - MT-12 replaces constraints.txt with `ROOM|SENG201|THEORY|B103`.
 - MT-13 replaces it with `LAB_BEFORE_THEORY|SENG201`.
 - MT-14 replaces it with `SENG201|THEORY|TUE|09:00|MISSING_ROOM`.

@@ -1,0 +1,89 @@
+Inputs in order
+1 2 6 d 1 y 3 2 0
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Generate classroom request email
+7. Manually edit timetable
+0. Exit
+Choice: Loaded 7 courses, 6 rooms, and 3 instructors.
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Generate classroom request email
+7. Manually edit timetable
+0. Exit
+Choice: Scheduled: 11; Unscheduled: 0
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Generate classroom request email
+7. Manually edit timetable
+0. Exit
+Choice: === CLASSROOM REQUEST ===
+No classroom request is needed for the current timetable.
+D = try a separate lab shortage demo, 0 = return: DEMO ONLY: B204 limited to 50 seats. The original timetable is unchanged.
+Sessions without a suitable room:
+1. SENG201 LAB (Year 2, 55 students, 2 h)
+Select a session (0 to cancel): Suggested time (year group and instructor both free): Tue 15:00-17:00
+---------- EMAIL DRAFT ----------
+To: Student Affairs Office
+Subject: Classroom Request - SENG201
+
+Dear Student Affairs Office,
+
+We could not assign a suitable room for the following session.
+
+Course: SENG201 - Object-Oriented Programming
+Session: Laboratory
+Students: 55
+Required room: Laboratory
+Requested time: Tue 15:00-17:00
+Duration: 2 h
+
+Could you help us find a room that meets these requirements?
+
+Best regards,
+Department Timetable Coordinator
+
+Draft for coordinator review. This email has not been sent.
+Save this email to a file? (y/n): Draft saved to output/classroom-request-demo.txt (not sent).
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Generate classroom request email
+7. Manually edit timetable
+0. Exit
+Choice: Enter year group (1-4): 
+YEAR 2 TIMETABLE
+Tue 9:00-12:00 | SENG201 THEORY | Object-Oriented Programming | B103 | I02 | Year 2
+Tue 12:00-14:00 | SENG201 LAB | Object-Oriented Programming | B204 | I02 | Year 2
+Mon 9:00-12:00 | SENG202 THEORY | Data Structures | B101 | I03 | Year 2
+Mon 12:00-14:00 | SENG202 LAB | Data Structures | B202 | I03 | Year 2
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Generate classroom request email
+7. Manually edit timetable
+0. Exit
+Choice: 

@@ -7,7 +7,7 @@ Inputs in order
 3. View year timetable
 4. View unscheduled sessions
 5. Save report
-6. Save classroom request draft
+6. Generate classroom request email
 7. Manually edit timetable
 0. Exit
 Choice: Loaded 7 courses, 6 rooms, and 3 instructors.
@@ -18,7 +18,7 @@ Choice: Loaded 7 courses, 6 rooms, and 3 instructors.
 3. View year timetable
 4. View unscheduled sessions
 5. Save report
-6. Save classroom request draft
+6. Generate classroom request email
 7. Manually edit timetable
 0. Exit
 Choice: Scheduled: 11; Unscheduled: 0
@@ -29,7 +29,7 @@ Choice: Scheduled: 11; Unscheduled: 0
 3. View year timetable
 4. View unscheduled sessions
 5. Save report
-6. Save classroom request draft
+6. Generate classroom request email
 7. Manually edit timetable
 0. Exit
 Choice: 1. Tue 9:00-12:00 | SENG201 THEORY | Object-Oriented Programming | B103 | I02 | Year 2
@@ -51,7 +51,7 @@ Select assignment number (0 to cancel): Choose action (1=move/change room, 2=rem
 3. View year timetable
 4. View unscheduled sessions
 5. Save report
-6. Save classroom request draft
+6. Generate classroom request email
 7. Manually edit timetable
 0. Exit
 Choice: Enter year group (1-4): 
@@ -67,7 +67,7 @@ Mon 12:00-14:00 | SENG202 LAB | Data Structures | B202 | I03 | Year 2
 3. View year timetable
 4. View unscheduled sessions
 5. Save report
-6. Save classroom request draft
+6. Generate classroom request email
 7. Manually edit timetable
 0. Exit
 Choice: 1. Tue 9:00-12:00 | SENG201 THEORY | Object-Oriented Programming | B103 | I02 | Year 2
@@ -89,7 +89,7 @@ Select assignment number (0 to cancel): Choose action (1=move/change room, 2=rem
 3. View year timetable
 4. View unscheduled sessions
 5. Save report
-6. Save classroom request draft
+6. Generate classroom request email
 7. Manually edit timetable
 0. Exit
 Choice: Enter year group (1-4): 
@@ -105,7 +105,7 @@ Wed 10:00-12:00 | SENG202 LAB | Data Structures | B202 | I03 | Year 2
 3. View year timetable
 4. View unscheduled sessions
 5. Save report
-6. Save classroom request draft
+6. Generate classroom request email
 7. Manually edit timetable
 0. Exit
 Choice: 

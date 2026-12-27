@@ -17,13 +17,11 @@ PASS: TC-16 accepts a valid candidate when no conflict exists
 Saved output/timetable.txt and output/timetable.csv
 PASS: TC-17 writes the TXT timetable report
 PASS: TC-18 writes the CSV timetable report
-Draft saved to output/classroom-request.txt (not sent).
 PASS: TC-19 includes course and student count in the room request
 PASS: TC-20 includes room type and a requested-time field
 PASS: TC-21 states that the email is not sent automatically
 PASS: TC-22 loads a mandatory room-only request
 PASS: TC-23 loads an exceptional lab-before-theory request
 PASS: TC-24 invalid mandatory fixed request does not silently schedule elsewhere
-Draft saved to output/classroom-request.txt (not sent).
 
 RESULT: 24 passed, 0 failed.

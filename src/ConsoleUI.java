@@ -13,11 +13,12 @@ public class ConsoleUI {
    System.out.println("3. View year timetable");
    System.out.println("4. View unscheduled sessions");
    System.out.println("5. Save report");
-   System.out.println("6. Save classroom request draft");
+   System.out.println("6. Generate classroom request email");
    System.out.println("7. Manually edit timetable");
    System.out.println("0. Exit");
    System.out.print("Choice: ");
 
+   if (!input.hasNextLine()) return;
    String choice = input.nextLine().trim();
 
    switch (choice) {
@@ -78,7 +79,7 @@ public class ConsoleUI {
 
     case "6":
      if (timetable != null) {
-      new EmailDraftGenerator().saveDraft(timetable);
+      new EmailDraftGenerator().preview(timetable, data, input);
      } else {
       System.out.println("Please generate the timetable first.");
      }

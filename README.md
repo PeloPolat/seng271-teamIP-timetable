@@ -122,16 +122,20 @@ The verification run on OpenJDK 21.0.13.1 passed 24 of 24 checks. See [console c
 3. View year timetable
 4. View unscheduled sessions
 5. Save TXT and CSV reports
-6. Save classroom-request draft
+6. Generate classroom request email
 7. Manually move/change-room or remove an assignment
 0. Exit
+
+## Email preview
+Choose 6 after generating a timetable. Select a shortage by number. Review the proposed time and answer y to save output/classroom-request.txt or n to leave files unchanged.
+With the sample data all sessions fit. Use 1 → 2 → 6 → D → 1 → y for a separate example limiting B204 to 50 seats in memory. The demo writes output/classroom-request-demo.txt and keeps the active timetable intact.
 
 ## Known limitations
 
 - The scheduler is a greedy heuristic. It does not backtrack or globally rearrange previous assignments and therefore does not guarantee a feasible or optimal timetable whenever one exists.
 - Time is represented in whole-hour slots; minute-level scheduling is not supported.
 - All courses in a year group are assumed to share one cohort. Student-level elective/enrolment conflicts are outside scope.
-- The classroom-request draft includes a requested-time field for coordinator completion; it does not invent a proposed time.
+- A proposed time is not a room booking. No email is sent.
 
 - A one-hour gap can go unreported during SC-03 warning generation (MT-16). Recheck cohort gaps after editing.
 

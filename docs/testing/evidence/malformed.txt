@@ -7,7 +7,7 @@ Inputs in order
 3. View year timetable
 4. View unscheduled sessions
 5. Save report
-6. Save classroom request draft
+6. Generate classroom request email
 7. Manually edit timetable
 0. Exit
 Choice: Loaded 7 courses, 6 rooms, and 3 instructors.
@@ -19,7 +19,7 @@ data/courses.csv:9 expected 7 fields
 3. View year timetable
 4. View unscheduled sessions
 5. Save report
-6. Save classroom request draft
+6. Generate classroom request email
 7. Manually edit timetable
 0. Exit
 Choice: Scheduled: 11; Unscheduled: 0
@@ -31,7 +31,7 @@ data/courses.csv:9 expected 7 fields
 3. View year timetable
 4. View unscheduled sessions
 5. Save report
-6. Save classroom request draft
+6. Generate classroom request email
 7. Manually edit timetable
 0. Exit
 Choice: No unscheduled sessions.
@@ -42,7 +42,7 @@ Choice: No unscheduled sessions.
 3. View year timetable
 4. View unscheduled sessions
 5. Save report
-6. Save classroom request draft
+6. Generate classroom request email
 7. Manually edit timetable
 0. Exit
 Choice: Enter year group (1-4): 
@@ -58,7 +58,7 @@ Mon 12:00-14:00 | SENG202 LAB | Data Structures | B202 | I03 | Year 2
 3. View year timetable
 4. View unscheduled sessions
 5. Save report
-6. Save classroom request draft
+6. Generate classroom request email
 7. Manually edit timetable
 0. Exit
 Choice: 
