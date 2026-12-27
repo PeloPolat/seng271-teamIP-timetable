@@ -1,0 +1,62 @@
+Inputs in order
+1 2 4 3 2 0
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Save classroom request draft
+7. Manually edit timetable
+0. Exit
+Choice: Loaded 7 courses, 6 rooms, and 3 instructors.
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Save classroom request draft
+7. Manually edit timetable
+0. Exit
+Choice: Scheduled: 11; Unscheduled: 0
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Save classroom request draft
+7. Manually edit timetable
+0. Exit
+Choice: No unscheduled sessions.
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Save classroom request draft
+7. Manually edit timetable
+0. Exit
+Choice: Enter year group (1-4): 
+YEAR 2 TIMETABLE
+Tue 9:00-12:00 | SENG201 THEORY | Object-Oriented Programming | B103 | I02 | Year 2
+Tue 12:00-14:00 | SENG201 LAB | Object-Oriented Programming | B204 | I02 | Year 2
+Mon 9:00-12:00 | SENG202 THEORY | Data Structures | B101 | I03 | Year 2
+Mon 12:00-14:00 | SENG202 LAB | Data Structures | B202 | I03 | Year 2
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Save classroom request draft
+7. Manually edit timetable
+0. Exit
+Choice: 

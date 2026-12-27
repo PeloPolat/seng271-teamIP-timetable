@@ -1,0 +1,90 @@
+Inputs in order
+1 2 7 1 7 7 2 4 0
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Save classroom request draft
+7. Manually edit timetable
+0. Exit
+Choice: Loaded 7 courses, 6 rooms, and 3 instructors.
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Save classroom request draft
+7. Manually edit timetable
+0. Exit
+Choice: Scheduled: 11; Unscheduled: 0
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Save classroom request draft
+7. Manually edit timetable
+0. Exit
+Choice: 1. Tue 9:00-12:00 | SENG201 THEORY | Object-Oriented Programming | B103 | I02 | Year 2
+2. Mon 9:00-12:00 | SENG101 THEORY | Introduction to Programming | B103 | I01 | Year 1
+3. Mon 12:00-14:00 | SENG102 THEORY | Computer Fundamentals | B102 | I02 | Year 1
+4. Mon 14:00-16:00 | SENG102 LAB | Computer Fundamentals | B202 | I02 | Year 1
+5. Tue 12:00-14:00 | SENG201 LAB | Object-Oriented Programming | B204 | I02 | Year 2
+6. Mon 9:00-12:00 | SENG202 THEORY | Data Structures | B101 | I03 | Year 2
+7. Mon 12:00-14:00 | SENG202 LAB | Data Structures | B202 | I03 | Year 2
+8. Mon 12:00-15:00 | SENG301 THEORY | Software Engineering | B101 | I01 | Year 3
+9. Mon 15:00-17:00 | SENG302 THEORY | Database Systems | B101 | I03 | Year 3
+10. Tue 9:00-11:00 | SENG302 LAB | Database Systems | B202 | I03 | Year 3
+11. Tue 14:00-17:00 | SENG401 THEORY | Project Management | B101 | I02 | Year 4
+Select assignment number (0 to cancel): This session has a mandatory fixed request and cannot be moved or removed.
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Save classroom request draft
+7. Manually edit timetable
+0. Exit
+Choice: 1. Tue 9:00-12:00 | SENG201 THEORY | Object-Oriented Programming | B103 | I02 | Year 2
+2. Mon 9:00-12:00 | SENG101 THEORY | Introduction to Programming | B103 | I01 | Year 1
+3. Mon 12:00-14:00 | SENG102 THEORY | Computer Fundamentals | B102 | I02 | Year 1
+4. Mon 14:00-16:00 | SENG102 LAB | Computer Fundamentals | B202 | I02 | Year 1
+5. Tue 12:00-14:00 | SENG201 LAB | Object-Oriented Programming | B204 | I02 | Year 2
+6. Mon 9:00-12:00 | SENG202 THEORY | Data Structures | B101 | I03 | Year 2
+7. Mon 12:00-14:00 | SENG202 LAB | Data Structures | B202 | I03 | Year 2
+8. Mon 12:00-15:00 | SENG301 THEORY | Software Engineering | B101 | I01 | Year 3
+9. Mon 15:00-17:00 | SENG302 THEORY | Database Systems | B101 | I03 | Year 3
+10. Tue 9:00-11:00 | SENG302 LAB | Database Systems | B202 | I03 | Year 3
+11. Tue 14:00-17:00 | SENG401 THEORY | Project Management | B101 | I02 | Year 4
+Select assignment number (0 to cancel): Choose action (1=move/change room, 2=remove): Assignment removed and session returned to unscheduled list.
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Save classroom request draft
+7. Manually edit timetable
+0. Exit
+Choice: UNSCHEDULED: SENG202 LAB | SCHEDULING CONSTRAINT | Removed manually by coordinator.
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Save classroom request draft
+7. Manually edit timetable
+0. Exit
+Choice: 

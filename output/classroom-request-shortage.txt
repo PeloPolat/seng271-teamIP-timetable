@@ -1,0 +1,19 @@
+To: Student Affairs Office
+Subject: Request for Additional Classroom / Laboratory Capacity
+
+Dear Student Affairs Team,
+This draft has not been sent and requires coordinator review.
+
+The following sessions could not be assigned a suitable room:
+- Course: SENG201 - Object-Oriented Programming
+ Session: Laboratory
+ Students: 55
+ Required room: Laboratory
+ Requested time: Not assigned; coordinator should propose a suitable day and time.
+ Duration: 2 consecutive hour(s)
+ Reason: No room of the required type and capacity is available.
+
+Please advise whether an additional suitable room can be made available.
+
+Best regards,
+Department Timetable Coordinator

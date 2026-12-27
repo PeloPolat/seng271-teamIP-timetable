@@ -1,31 +1,40 @@
-# Manual Test Plan — Final Review
+# Console test plan and results
 
-These scenarios require a human operator and must be executed by the team on the exact commit submitted to GitHub. They are intentionally marked **Pending team execution**; no screenshots or video evidence are fabricated here.
+SENG 271 / teamIP · 27 December 2026 · Source `658f17c`
 
-| ID | Scenario | Steps | Expected result | Evidence status |
-|---|---|---|---|---|
-| MT-01 | Load sample data | Select menu 1 | 7 courses, 6 rooms and 3 instructors load | Pending team execution |
-| MT-02 | Generate timetable | Select menu 2 | A timetable is generated; fixed SENG201 theory request is Tue 09:00 in B103 | Pending team execution |
-| MT-03 | View year group | Select menu 3; enter 1–4 | Only assignments for the selected year are displayed | Pending team execution |
-| MT-04 | View unscheduled sessions | Select menu 4 | Unscheduled sessions show NO ROOM or SCHEDULING CONSTRAINT and a reason | Pending team execution |
-| MT-05 | Save reports | Select menu 5 | TXT and CSV reports are written under output/ | Pending team execution |
-| MT-06 | Save room request | Use an instructor-approved shortage fixture; select menu 6 | Draft identifies affected course, student count, room type and requested-time field; no email is sent | Pending team execution |
-| MT-07 | Valid manual move | Select menu 7 and move a non-fixed assignment to a free valid slot/room | Assignment is updated | Pending team execution |
-| MT-08 | Invalid manual move | Attempt a move violating a hard constraint | Change is rejected and original assignment is retained | Pending team execution |
-| MT-09 | Remove assignment | Remove a non-fixed assignment | Session returns to the unscheduled list | Pending team execution |
-| MT-10 | Protect fixed request | Attempt to move/remove the fixed SENG201 theory session | Operation is rejected | Pending team execution |
-| MT-11 | Invalid menu input | Enter an unknown menu option or non-numeric year | Error message appears; application continues | Pending team execution |
-| MT-12 | Room-only request | Temporarily use `ROOM|SENG201|THEORY|B103` in constraints.txt | Session is scheduled only in B103 if all hard constraints permit | Pending team execution |
-| MT-13 | Lab-before-theory exception | Temporarily use `LAB_BEFORE_THEORY|SENG201` | The lab may be processed before theory; no SC-01 warning is emitted for that declared exception | Pending team execution |
-| MT-14 | Invalid mandatory fixed request | Temporarily request a nonexistent room for a known course/session | The session remains unscheduled; the invalid mandatory request is not silently ignored | Pending team execution |
+Start each case on a disposable copy. Use menu 1 then 2 before edits and exports. Each space in the input sequence denotes Enter. Recheck session indices before editing a changed dataset. The logs in evidence/ were produced by scripted console replays. Test-Results.pdf identifies separately observed manual actions.
 
-## Automated verification
+| ID | Input | Expected | Observed | Verdict | Log |
+|---|---|---|---|---|---|
+| MT-01 | 1 | Read sample files | 7 courses, 6 rooms and 3 instructors loaded. | PASS | [output](evidence/baseline.txt) |
+| MT-02 | 1 → 2 | Place all blocks and honor SENG201 | 11 scheduled, 0 unassigned. B103 on Tue 09:00–12:00. | PASS | [output](evidence/baseline.txt) |
+| MT-03 | 3 → 1, 2, 3 or 4 | Filter by year | Each view contained its own cohort. Year 2 had four entries. | PASS | [output](evidence/baseline.txt) |
+| MT-04 | 4 | Show the empty state | No unscheduled sessions. MT-06 also checks the non-empty case. | PASS | [output](evidence/baseline.txt) |
+| MT-05 | 5 | Write TXT and CSV | Both timetable files were written under output/. | PASS | [output](evidence/baseline.txt) |
+| MT-06 | 6 with B204 at 50 | Identify a room shortage | 10 scheduled. SENG201 LAB needs 55 seats for 2 h. Draft lists the lab and requested-time field. No email sent. | PASS | [output](evidence/shortage.txt) |
+| MT-07 | 7 7 1 3 10 B202 | Accept a free slot | Year 2 showed SENG202 LAB on Wed 10:00–12:00 in B202. | PASS | [output](evidence/moves.txt) |
+| MT-08 | 7 7 1 1 10 B202 | Reject theory overlap | Rejected. Year 2 retained Mon 12:00–14:00 in B202. | PASS | [output](evidence/moves.txt) |
+| MT-09 | 7 7 2 then 4 | Return removed block | SENG202 LAB listed as removed manually by coordinator. | PASS | [output](evidence/remove.txt) |
+| MT-10 | 7 1 | Protect fixed request | Edit stopped before the action prompt. | PASS | [output](evidence/remove.txt) |
+| MT-11 | 99 then 3 abc | Reject invalid choices | Two errors displayed. Year 2 still opened afterward. | PASS | [output](evidence/invalid.txt) |
+| MT-12 | Room-only | Enforce B103 | SENG201 theory in B103, Tue 09:00. | PASS | [output](evidence/room.txt) |
+| MT-13 | Lab exception | Permit lab first | Lab Tue 09:00, theory Tue 11:00. No SC-01 warning. | PASS | [output](evidence/exception.txt) |
+| MT-14 | Unknown room | No fallback | Theory unassigned. Mandatory room missing or unsuitable. | PASS | [output](evidence/missing.txt) |
+| MT-15 | Bad CSV record | Warn and continue | Expected 7 fields on line 9. All 11 valid sessions scheduled. | PASS | [output](evidence/malformed.txt) |
+| MT-16 | Fixed gap | Report 1 h gap | No SC-03 warning. The gap was present at noon. | FAIL | [output](evidence/gap.txt) |
 
-Run from the repository root:
+## Temporary input changes
 
-```bash
-javac -d out src/*.java tests/ProjectVerification.java
-java -cp out ProjectVerification
+- MT-06 changes the capacity of B204 from 80 to 50 in data/rooms.csv. Use menu 4 and 6 and inspect the generated text.
+- MT-12 replaces constraints.txt with `ROOM|SENG201|THEORY|B103`.
+- MT-13 replaces it with `LAB_BEFORE_THEORY|SENG201`.
+- MT-14 replaces it with `SENG201|THEORY|TUE|09:00|MISSING_ROOM`.
+- MT-15 appends a blank line and `BAD,record` to courses.csv.
+- MT-16 replaces constraints.txt with these two lines. Enter 1, 2, 3, 2, 0.
+
+```text
+SENG202|THEORY|MON|09:00|B101
+SENG202|LAB|MON|13:00|B202
 ```
 
-Prepared snapshot result: **24 passed, 0 failed** on OpenJDK 21.0.12.1. The automated checks are listed in `Test-Results.pdf`. They do not replace the interactive scenarios above.
+All other cases use the original input files. The fixture changes are independent. Use instructor-approved inputs for the live demonstration.

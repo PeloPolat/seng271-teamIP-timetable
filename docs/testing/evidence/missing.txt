@@ -1,0 +1,64 @@
+Inputs in order
+1 2 4 3 2 0
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Save classroom request draft
+7. Manually edit timetable
+0. Exit
+Choice: Loaded 7 courses, 6 rooms, and 3 instructors.
+data/constraints.txt:1 invalid request: Requested room is missing or unsuitable
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Save classroom request draft
+7. Manually edit timetable
+0. Exit
+Choice: Scheduled: 10; Unscheduled: 1
+Mandatory request rejected for SENG201|THEORY: Requested room is missing or unsuitable
+data/constraints.txt:1 invalid request: Requested room is missing or unsuitable
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Save classroom request draft
+7. Manually edit timetable
+0. Exit
+Choice: UNSCHEDULED: SENG201 THEORY | SCHEDULING CONSTRAINT | Mandatory request is invalid: Requested room is missing or unsuitable
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Save classroom request draft
+7. Manually edit timetable
+0. Exit
+Choice: Enter year group (1-4): 
+YEAR 2 TIMETABLE
+Tue 9:00-11:00 | SENG201 LAB | Object-Oriented Programming | B204 | I02 | Year 2
+Mon 9:00-12:00 | SENG202 THEORY | Data Structures | B101 | I03 | Year 2
+Mon 12:00-14:00 | SENG202 LAB | Data Structures | B202 | I03 | Year 2
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Save classroom request draft
+7. Manually edit timetable
+0. Exit
+Choice: 

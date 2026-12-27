@@ -113,7 +113,7 @@ javac -d out src/*.java tests/ProjectVerification.java
 java -cp out ProjectVerification
 ```
 
-The prepared source snapshot has **24 passed, 0 failed** repeatable checks on OpenJDK 21.0.12.1. These checks cover sample data, fixed and special requests, key hard constraints, reports and the classroom-request draft. This is not exhaustive proof of all possible input combinations. See `docs/testing/MANUAL-TEST-PLAN.md` for interactive scenarios that the team must still perform and record.
+The verification run on OpenJDK 21.0.13.1 passed 24 of 24 checks. See [console cases](docs/testing/MANUAL-TEST-PLAN.md) and [results](docs/testing/Test-Results.pdf) for the separate gap-warning diagnostic.
 
 ## Main menu
 
@@ -133,10 +133,10 @@ The prepared source snapshot has **24 passed, 0 failed** repeatable checks on Op
 - All courses in a year group are assumed to share one cohort. Student-level elective/enrolment conflicts are outside scope.
 - The classroom-request draft includes a requested-time field for coordinator completion; it does not invent a proposed time.
 
-## Final submission checks still requiring the team
+- A one-hour gap can go unreported during SC-03 warning generation (MT-16). Recheck cohort gaps after editing.
 
-- Both members must review the code and PDFs, complete the interactive manual demonstration, and retain genuine screenshots/video evidence.
-- Confirm the GitHub repository is current and both members have genuine commits for their own contributions.
-- Create `code-v1` through `code-v6` and `final` tags/releases only where the corresponding real commits/history exist. This ZIP does not contain `.git` history; historical tags cannot be recreated from it.
-- Add the instructor-accessible demo video/link to the repository if required by the course announcement.
-- Complete any missing team-only checkpoint evidence and WebOnline submissions. Do not claim that these actions were completed by this package.
+## Documentation
+
+[Requirements](docs/requirements/SRS-final.pdf) · [Design](docs/design/SDD-final.pdf) · [Test results](docs/testing/Test-Results.pdf) · [Release notes](docs/Code-Version-Notes.md)
+
+The default data produces 11 assignments. See [the separate room-shortage example](output/classroom-request-shortage.txt) for the 55-seat lab request. It uses a temporary 50-seat limit for B204. The supplied input files remain unchanged.

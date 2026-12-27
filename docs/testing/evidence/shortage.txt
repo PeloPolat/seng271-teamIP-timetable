@@ -1,0 +1,57 @@
+Inputs in order
+1 2 4 6 0
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Save classroom request draft
+7. Manually edit timetable
+0. Exit
+Choice: Loaded 7 courses, 6 rooms, and 3 instructors.
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Save classroom request draft
+7. Manually edit timetable
+0. Exit
+Choice: Scheduled: 10; Unscheduled: 1
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Save classroom request draft
+7. Manually edit timetable
+0. Exit
+Choice: UNSCHEDULED: SENG201 LAB | NO ROOM | No room of the required type and capacity is available.
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Save classroom request draft
+7. Manually edit timetable
+0. Exit
+Choice: Draft saved to output/classroom-request.txt (not sent).
+
+=== DEPARTMENT COURSE TIMETABLE MANAGEMENT ===
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save report
+6. Save classroom request draft
+7. Manually edit timetable
+0. Exit
+Choice: 

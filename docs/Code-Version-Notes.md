@@ -1,30 +1,27 @@
-# Code Version Notes — teamIP
+# Checkpoint 3 · Department Course Timetable Management System
 
-## Final source snapshot — prepared for team review (27 December 2026)
+SENG 271 · teamIP · 27 December 2026  
+Pelin Polat (@PeloPolat) and İrem Ağaoğlu (@irem2222)  
+[Verified Java source](https://github.com/PeloPolat/seng271-teamIP-timetable/commit/658f17c26f3ae05d4aa9897a7adea722c2dbdfe0)
 
-- Reads course, instructor, room and special-request files.
-- Validates malformed records, duplicate identifiers, references, numeric values and supported request formats.
-- Supports mandatory fixed day/time/room requests, mandatory room-only requests and an explicit laboratory-before-theory exception.
-- Creates theory/laboratory sessions and processes mandatory fixed requests before ordinary sessions.
-- Checks working hours, instructor and room availability, room type/capacity, and instructor/room/year-group conflicts.
-- Searches alternative valid time/room candidates for ordinary sessions.
-- Considers instructor preferred periods and year-group gaps as soft preferences; reports soft-constraint deviations.
-- Reports unscheduled sessions with a reason category and explanation.
-- Supports manual assignment move/change-room and removal, with hard-constraint revalidation; mandatory fixed-time sessions are protected.
-- Exports TXT and CSV timetable reports and saves a classroom-request draft without sending it.
-- Includes automated verification and an interactive manual demonstration plan.
+## Changes
 
-## Verification
+- Restored validation of mandatory requests and the scheduler after the merge. An invalid fixed room now leaves the session unassigned (BUG-01).
+- Documented the candidate score, fixed-session behavior and room-only filters. The design includes the service and domain diagrams and scheduling flowchart.
+- Added console evidence, a shortage example and a reproducible test plan.
 
-Command:
+## Run from the project root with JDK 21
 
-```bash
-javac -d out src/*.java tests/ProjectVerification.java
+```sh
+javac -encoding UTF-8 -d out src/*.java tests/ProjectVerification.java
 java -cp out ProjectVerification
+java -cp out Main
 ```
 
-Prepared source snapshot: **24 passed, 0 failed** on OpenJDK 21.0.12.1. Interactive scenarios remain pending until performed and evidenced by the team.
+The runner writes sample outputs and temporarily changes the request file. Run it on a copy. On the normal dataset choose 1, 2, 3, 2 for Year 2. Select 7, 7, 1, 1, 10, B202 to demonstrate rejection and 7, 7, 1, 3, 10, B202 for a valid move.
 
-## Version-history limitation
+## Results and limitations
 
-The supplied ZIP did not contain `.git` history. This note does not recreate or claim historical `code-v1` through `code-v6` tags or releases. The team must inspect the existing remote repository and create only tags/releases that correspond to genuine commits.
+All 24 automated checks passed on OpenJDK 21.0.13.1. All 11 sample sessions were scheduled. Console replays MT-01 through MT-15 matched expectations. MT-16 exposed a missing SC-03 warning for a one-hour gap (BUG-02). The greedy search cannot guarantee an optimal schedule. Theory before lab is a preference. No messages are sent.
+
+See `docs/requirements/SRS-final.pdf`, `docs/design/SDD-final.pdf` and `docs/testing/Test-Results.pdf`. AI assistance covered debugging, test execution, diagrams and documentation. The reports distinguish human observations from scripted verification.

@@ -1,0 +1,19 @@
+digraph G {
+graph [rankdir=TB,nodesep=.27,ranksep=.48,pad=.10,bgcolor="white",fontname="DejaVu Sans"];
+node [shape=record,style=filled,fillcolor="#F1F6FA",color="#466579",fontname="DejaVu Sans",fontsize=10,margin=".10,.07"];
+edge [color="#527386",fontname="DejaVu Sans",fontsize=9,arrowsize=.62];
+DataLoader[label="{DataLoader|+ load()}"];
+Course[label="{Course|+ code, title: String\l+ instructorId: String\l+ students, year: int\l+ theoryHours, labHours: int\l}"];
+Room[label="{Room|+ id, type: String\l+ capacity: int\l+ unavailable: List\l}"];
+Instructor[label="{Instructor|+ id, name: String\l+ preferred: List\l+ unavailable: List\l}"];
+Timetable[label="{Timetable|+ assignments: List\l+ unscheduled: List\l+ unscheduledReasons: Map\l+ warnings: List\l|+ print(year)}",fillcolor="#D5F4EB"];
+Assignment[label="{Assignment|+ session: Session\l+ slot: TimeSlot\l+ room: Room\l|+ toString(): String}"];
+Session[label="{Session|+ course: Course\l+ lab: boolean\l+ duration: int\l}"];
+TimeSlot[label="{TimeSlot|+ day, start, duration: int|+ overlaps(other): boolean}"];
+Timetable -> Assignment[dir=both,arrowhead=none,arrowtail=odiamond,label=" 0..*"];
+Timetable -> Session[dir=both,arrowhead=none,arrowtail=odiamond,label=" unscheduled 0..*"];
+Assignment -> {TimeSlot Room Session}[label=" 1"];
+Session -> Course[label=" 1"];
+DataLoader -> {Room Course Instructor}[dir=both,arrowtail=odiamond,arrowhead=none,label=" 0..*"];
+Course -> Instructor[style=dashed,label=" ID lookup"];
+}
