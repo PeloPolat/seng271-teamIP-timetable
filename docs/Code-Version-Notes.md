@@ -1,18 +1,18 @@
 # Code Version Notes — teamIP
 
-This file summarizes the final package. The ZIP used to prepare it is a source snapshot without the original `.git` directory; it cannot establish or recreate earlier commit history or historical tags.
+## Final source snapshot — prepared for team review (27 December 2026)
 
-## Final package changes
-
-- Enforced hard checks for instructor availability/overlap, room availability/overlap, year-group overlap, room type, room capacity and working day/hour boundaries.
-- Loaded mandatory fixed day/time/room requests and retained an unfulfilled fixed session as unscheduled with a warning.
-- Added optional instructor preferred periods and optional room unavailable periods to the input formats.
-- Tried instructor preferred periods before ordinary time slots; preferences do not override hard constraints.
-- Prioritized longer sessions and theory before laboratory when duration priorities are equal.
-- Added coordinator choice to move/change-room or remove an assignment. Manual changes use the same hard-constraint checker.
-- Added unscheduled reason reporting and TXT/CSV timetable export.
-- Improved classroom-request email draft generation. The application saves a draft and does not send it.
-- Added `tests/ProjectVerification.java` for repeatable verification.
+- Reads course, instructor, room and special-request files.
+- Validates malformed records, duplicate identifiers, references, numeric values and supported request formats.
+- Supports mandatory fixed day/time/room requests, mandatory room-only requests and an explicit laboratory-before-theory exception.
+- Creates theory/laboratory sessions and processes mandatory fixed requests before ordinary sessions.
+- Checks working hours, instructor and room availability, room type/capacity, and instructor/room/year-group conflicts.
+- Searches alternative valid time/room candidates for ordinary sessions.
+- Considers instructor preferred periods and year-group gaps as soft preferences; reports soft-constraint deviations.
+- Reports unscheduled sessions with a reason category and explanation.
+- Supports manual assignment move/change-room and removal, with hard-constraint revalidation; mandatory fixed-time sessions are protected.
+- Exports TXT and CSV timetable reports and saves a classroom-request draft without sending it.
+- Includes automated verification and an interactive manual demonstration plan.
 
 ## Verification
 
@@ -23,8 +23,8 @@ javac -d out src/*.java tests/ProjectVerification.java
 java -cp out ProjectVerification
 ```
 
-Latest run: **17 checks passed, 0 failed** on the supplied sample data and isolated constraint test cases. Interactive manual editing/removal should be demonstrated separately in the live demo and video.
+Prepared source snapshot: **24 passed, 0 failed** on OpenJDK 21.0.12.1. Interactive scenarios remain pending until performed and evidenced by the team.
 
-## Release note
+## Version-history limitation
 
-Both team members must review the final source and documents, make genuine commits reflecting their own work, and publish the final tag/release on the actual reviewed commit. Do not claim historical code-v5/code-v6 tags unless those commits exist in Git history.
+The supplied ZIP did not contain `.git` history. This note does not recreate or claim historical `code-v1` through `code-v6` tags or releases. The team must inspect the existing remote repository and create only tags/releases that correspond to genuine commits.

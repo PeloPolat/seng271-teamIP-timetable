@@ -1,116 +1,142 @@
-# Department Course Timetable Management System
+# Department Course Timetable Management System — SENG 271
 
-**Course:** SENG 271  
-**Team:** teamIP  
-**Repository:** https://github.com/PeloPolat/seng271-teamIP-timetable
-
-A Java console application for generating weekly timetables for four year groups. It loads course, instructor and room data, applies fixed scheduling requests, checks hard constraints, considers instructor preferred periods, reports unscheduled sessions, supports coordinator edits/removals, and exports TXT/CSV reports plus a classroom-request email draft.
+A Java console application for generating weekly timetables for four Software Engineering year groups. The scheduler applies mandatory hard constraints, considers soft preferences, reports unscheduled sessions and exports timetable/request files.
 
 ## Team
 
-| Team member | GitHub username |
+| Member | GitHub username |
 |---|---|
-| Team member A | [PeloPolat](https://github.com/PeloPolat) |
-| Team member B | [irem2222](https://github.com/irem2222) |
+| Pelin Polat | [@PeloPolat](https://github.com/PeloPolat) |
+| İrem Ağaoğlu | [@irem2222](https://github.com/irem2222) |
 
-> Confirm and add both members' full names to the final report cover pages before submission. Do not claim work or commits that were not made by the team members.
+Repository: https://github.com/PeloPolat/seng271-teamIP-timetable
 
-## Requirements and implemented behavior
+Both members must review the submitted code and documents and be able to explain the implementation. AI assistance is disclosed in the SRS and SDD; the team must verify the material before submission.
 
-- Monday-Friday, 09:00-17:00 scheduling window.
-- Separate theory and laboratory sessions based on course hours.
-- Hard checks: instructor availability and overlap, room availability and overlap, year-group overlap, room type, room capacity, working days/hours, and fixed-time/fixed-room requests.
-- The scheduler attempts alternative rooms and time slots for ordinary sessions. Fixed requests are treated as mandatory; if a fixed request cannot be met, the session remains unscheduled and a warning is recorded.
-- Soft preferences: theory sessions are ordered before laboratory sessions for the same duration priority, and instructor preferred periods are attempted before general time slots. Preferences never override hard constraints.
-- Manual assignment move/change-room and removal, with hard-constraint validation.
-- Unscheduled-session reporting with a reason category; classroom request draft is saved but never sent automatically.
-- TXT and CSV timetable export.
+## Features
+
+- Loads courses, instructors, rooms and scheduling requests from CSV/TXT files.
+- Validates records, references, duplicate identifiers, numeric values and request formats; invalid records produce warnings.
+- Creates separate theory and laboratory sessions for positive weekly hour values.
+- Generates a Monday–Friday timetable within 09:00–17:00 using contiguous multi-hour blocks.
+- Enforces instructor, room and year-group non-overlap; room type/capacity; instructor/room unavailability; working hours; and mandatory fixed-time requests.
+- Supports mandatory room-only requests and an explicit laboratory-before-theory exception.
+- Searches alternative candidate times and rooms for ordinary sessions.
+- Considers instructor preferred periods and year-group gaps as soft preferences and reports soft-constraint warnings.
+- Displays year-group timetables and unscheduled sessions with reason categories.
+- Allows the coordinator to move/change-room or remove non-fixed assignments, with hard-constraint revalidation.
+- Exports TXT/CSV timetables and a classroom-request email draft. The draft is never sent automatically.
 
 ## Project structure
 
 ```text
-src/                         Java application source
- data/                       Input datasets
- output/                     Generated sample outputs
- docs/requirements/           Final SRS
- docs/design/                 Final SDD, UML and flowchart
- docs/testing/                Test results and team agreement
- docs/checkpoints/            Checkpoint materials and checklist
-tests/                        Repeatable verification checks
+src/                         Java source files
+ data/                        Input datasets
+ output/                      Generated sample outputs
+ tests/                       Repeatable verification program
+ docs/requirements/           SRS versions and final SRS
+ docs/design/                 SDD, UML class diagram and flowchart
+ docs/testing/                Test results, manual test plan and team agreement
+docs/checkpoints/             Checkpoint materials and final checklist
+README.md
 ```
 
-## Input file formats
+## Input formats
 
-All paths are relative to the repository root. Run the application from the root folder.
+Run the application from the repository root because file paths are relative to that directory.
 
 ### `data/courses.csv`
 
-`courseCode,title,year,instructorId,theoryHours,labHours,studentCount`
+```text
+courseCode,title,year,instructorId,theoryHours,labHours,studentCount
+```
+
+Year must be 1–4; hours must be non-negative whole numbers; studentCount must be positive; instructorId must exist.
 
 ### `data/instructors.txt`
 
-Pipe-separated fields: `id | name | unavailablePeriods | preferredPeriods`.
-The fourth field is optional. Period lists use semicolons, for example `MON 09:00-12:00;FRI 13:00-15:00`. Use an empty field when no periods are supplied.
+One instructor per line, pipe-delimited:
+
+```text
+id | name | unavailablePeriods | preferredPeriods
+```
+
+The fourth field is optional. Period lists use semicolon separators, for example `MON 09:00-12:00;WED 13:00-15:00`.
 
 ### `data/rooms.csv`
 
-`roomId,roomType,capacity,unavailablePeriods`
-The fourth field is optional. Room types are `CLASSROOM` or `LABORATORY`. Unavailable periods use the same day/time syntax and semicolon separators.
+```text
+roomId,roomType,capacity,unavailablePeriods
+```
+
+`roomType` must be `CLASSROOM` or `LABORATORY`. The unavailable-period field is optional and uses the same period format.
 
 ### `data/constraints.txt`
 
-Pipe-separated mandatory fixed request: `courseCode|THEORY-or-LAB|DAY|HH:00|roomId`.
-Example: `SENG201|THEORY|TUE|09:00|B103`.
+Mandatory fixed day/time/room request (five fields):
 
-## Build and run
+```text
+courseCode|THEORY-or-LAB|DAY|HH:00|roomId
+```
 
-Requires JDK 11 or newer.
+Mandatory room-only request (four fields):
 
-From the repository root:
+```text
+ROOM|courseCode|THEORY-or-LAB|roomId
+```
+
+Exceptional laboratory-before-theory order (two fields):
+
+```text
+LAB_BEFORE_THEORY|courseCode
+```
+
+Fixed requests must satisfy all hard constraints. If a fixed request cannot be satisfied, the session remains unscheduled and a warning is displayed.
+
+## Build and run (macOS / Linux / Windows)
+
+Requirements: JDK 11 or newer. JDK 21 is recommended. No external libraries are required.
 
 ```bash
 javac -d out src/*.java
 java -cp out Main
 ```
 
-In IntelliJ IDEA, open the repository folder, set a JDK 11+ project SDK, mark `src` as Sources Root, and run `Main.java`. Keep the working directory set to the repository root so the `data/` and `output/` relative paths resolve.
+In IntelliJ IDEA, open the repository folder, set Project SDK to JDK 21 (or the same supported JDK used by your teammate), mark `src` as Sources Root if necessary, and run `Main.java` with the repository root as the working directory.
 
-## Run verification checks
+## Run automated verification
+
+From the repository root:
 
 ```bash
 javac -d out src/*.java tests/ProjectVerification.java
 java -cp out ProjectVerification
 ```
 
-The verification program checks the supplied data, fixed request handling, room/instructor/year/time constraints, report exports and email-draft creation. Interactive manual edit/remove scenarios should also be demonstrated in the final video/live demo.
+The prepared source snapshot has **24 passed, 0 failed** repeatable checks on OpenJDK 21.0.12.1. These checks cover sample data, fixed and special requests, key hard constraints, reports and the classroom-request draft. This is not exhaustive proof of all possible input combinations. See `docs/testing/MANUAL-TEST-PLAN.md` for interactive scenarios that the team must still perform and record.
 
-## Console workflow
+## Main menu
 
-1. Select **1** to load input data.
-2. Select **2** to generate a timetable.
-3. Select **3** to view a year group.
-4. Select **4** to view unscheduled sessions and reasons.
-5. Select **5** to save `output/timetable.txt` and `output/timetable.csv`.
-6. Select **6** to save `output/classroom-request.txt`.
-7. Select **7** to move/change the room of an assignment or remove it. Every proposed move is checked against hard constraints.
-8. Select **0** to exit.
+1. Load input data
+2. Generate timetable
+3. View year timetable
+4. View unscheduled sessions
+5. Save TXT and CSV reports
+6. Save classroom-request draft
+7. Manually move/change-room or remove an assignment
+0. Exit
 
 ## Known limitations
 
-- The scheduler is a deterministic greedy heuristic, not a global optimizer. A session may remain unscheduled even if a different global rearrangement could produce a complete timetable.
-- The model uses one primary year group per course and hour-aligned time slots. Student-level elective conflicts and minute-level scheduling are outside the current scope.
-- Soft preferences are best-effort and do not guarantee an optimal timetable. Instructor preference periods are optional input; no numerical optimization is performed.
-- The application generates an email draft only; it does not send email.
-- The sample data is small and does not demonstrate every possible room-shortage or conflict scenario. Use instructor-approved test data for the live demonstration.
+- The scheduler is a greedy heuristic. It does not backtrack or globally rearrange previous assignments and therefore does not guarantee a feasible or optimal timetable whenever one exists.
+- Time is represented in whole-hour slots; minute-level scheduling is not supported.
+- All courses in a year group are assumed to share one cohort. Student-level elective/enrolment conflicts are outside scope.
+- The classroom-request draft includes a requested-time field for coordinator completion; it does not invent a proposed time.
 
-## Final documents
+## Final submission checks still requiring the team
 
-- `docs/requirements/SRS-final.pdf`
-- `docs/design/SDD-final.pdf`
-- `docs/design/class-diagram.png`
-- `docs/design/scheduling-flowchart.png`
-- `docs/testing/Test-Results.pdf`
-
-## Version history and release
-
-The submitted ZIP is a source snapshot and does not include the original `.git` history. Preserve the existing repository history when applying these changes. Both team members should review the final code, make their own genuine commits, and create the final tag/release only after checking the final repository state. Do not recreate historical tags from a snapshot.
+- Both members must review the code and PDFs, complete the interactive manual demonstration, and retain genuine screenshots/video evidence.
+- Confirm the GitHub repository is current and both members have genuine commits for their own contributions.
+- Create `code-v1` through `code-v6` and `final` tags/releases only where the corresponding real commits/history exist. This ZIP does not contain `.git` history; historical tags cannot be recreated from it.
+- Add the instructor-accessible demo video/link to the repository if required by the course announcement.
+- Complete any missing team-only checkpoint evidence and WebOnline submissions. Do not claim that these actions were completed by this package.

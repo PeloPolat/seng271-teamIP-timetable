@@ -2,13 +2,13 @@ DEPARTMENT COURSE TIMETABLE
 Scheduled sessions: 11
 Unscheduled sessions: 0
 Tue 9:00-12:00 | SENG201 THEORY | Object-Oriented Programming | B103 | I02 | Year 2
-Mon 9:00-12:00 | SENG202 THEORY | Data Structures | B101 | I03 | Year 2
-Mon 12:00-15:00 | SENG301 THEORY | Software Engineering | B101 | I01 | Year 3
-Mon 12:00-15:00 | SENG401 THEORY | Project Management | B102 | I02 | Year 4
-Mon 15:00-17:00 | SENG102 THEORY | Computer Fundamentals | B102 | I02 | Year 1
-Mon 15:00-17:00 | SENG302 THEORY | Database Systems | B101 | I03 | Year 3
-Tue 12:00-14:00 | SENG102 LAB | Computer Fundamentals | B202 | I02 | Year 1
-Tue 14:00-16:00 | SENG201 LAB | Object-Oriented Programming | B204 | I02 | Year 2
-Mon 12:00-14:00 | SENG202 LAB | Data Structures | B202 | I03 | Year 2
-Tue 9:00-11:00 | SENG302 LAB | Database Systems | B202 | I03 | Year 3
 Mon 9:00-12:00 | SENG101 THEORY | Introduction to Programming | B103 | I01 | Year 1
+Mon 12:00-14:00 | SENG102 THEORY | Computer Fundamentals | B102 | I02 | Year 1
+Mon 14:00-16:00 | SENG102 LAB | Computer Fundamentals | B202 | I02 | Year 1
+Tue 12:00-14:00 | SENG201 LAB | Object-Oriented Programming | B204 | I02 | Year 2
+Mon 9:00-12:00 | SENG202 THEORY | Data Structures | B101 | I03 | Year 2
+Mon 12:00-14:00 | SENG202 LAB | Data Structures | B202 | I03 | Year 2
+Mon 12:00-15:00 | SENG301 THEORY | Software Engineering | B101 | I01 | Year 3
+Mon 15:00-17:00 | SENG302 THEORY | Database Systems | B101 | I03 | Year 3
+Tue 9:00-11:00 | SENG302 LAB | Database Systems | B202 | I03 | Year 3
+Tue 14:00-17:00 | SENG401 THEORY | Project Management | B101 | I02 | Year 4

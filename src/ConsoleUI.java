@@ -118,6 +118,11 @@ public class ConsoleUI {
    }
 
    Assignment old = timetable.assignments.get(index);
+   String fixedKey = old.session.course.code + "|" + (old.session.lab ? "LAB" : "THEORY");
+   if (data.fixedRequests.containsKey(fixedKey)) {
+    System.out.println("This session has a mandatory fixed request and cannot be moved or removed.");
+    return;
+   }
    System.out.print("Choose action (1=move/change room, 2=remove): ");
    String action = input.nextLine().trim();
    if (action.equals("2")) {
@@ -148,6 +153,20 @@ public class ConsoleUI {
 
    if (newRoom == null) {
     System.out.println("Room not found.");
+    return;
+   }
+   String requiredRoom = data.requiredRooms.get(fixedKey);
+   if (requiredRoom != null && !newRoom.id.equalsIgnoreCase(requiredRoom)) {
+    System.out.println("Change rejected: this session must use room " + requiredRoom + ".");
+    return;
+   }
+   String requiredType = old.session.lab ? "LABORATORY" : "CLASSROOM";
+   if (!newRoom.type.equalsIgnoreCase(requiredType)) {
+    System.out.println("Change rejected: this session requires a " + requiredType + ".");
+    return;
+   }
+   if (newRoom.capacity < old.session.course.students) {
+    System.out.println("Change rejected: room capacity is below the expected student count.");
     return;
    }
 
