@@ -84,7 +84,7 @@ public class ConstraintChecker {
    String[] times = parts[1].split("-");
 
    if (times.length != 2) {
-    continue;
+    return false;
    }
 
    try {

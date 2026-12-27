@@ -1,20 +1,30 @@
 # Code Version Notes — teamIP
 
-This file summarizes the final source snapshot. It does not recreate or claim historical commits or releases.
+## Final source snapshot — prepared for team review (27 December 2026)
 
-## Final implementation
-
-- Reads course, instructor, room and mandatory fixed-request files.
-- Supports optional instructor preferred periods and room unavailable periods.
-- Validates records and reports malformed/duplicate/unknown references as warnings.
-- Creates theory and laboratory sessions and processes mandatory fixed requests before ordinary sessions.
+- Reads course, instructor, room and special-request files.
+- Validates malformed records, duplicate identifiers, references, numeric values and supported request formats.
+- Supports mandatory fixed day/time/room requests, mandatory room-only requests and an explicit laboratory-before-theory exception.
+- Creates theory/laboratory sessions and processes mandatory fixed requests before ordinary sessions.
 - Checks working hours, instructor and room availability, room type/capacity, and instructor/room/year-group conflicts.
-- Searches alternative valid time/room candidates for ordinary sessions and applies a preference/gap scoring heuristic.
-- Reports unscheduled sessions with reason text.
-- Supports manual assignment move/change-room and removal, with hard-constraint revalidation; mandatory fixed-request sessions are protected.
+- Searches alternative valid time/room candidates for ordinary sessions.
+- Considers instructor preferred periods and year-group gaps as soft preferences; reports soft-constraint deviations.
+- Reports unscheduled sessions with a reason category and explanation.
+- Supports manual assignment move/change-room and removal, with hard-constraint revalidation; mandatory fixed-time sessions are protected.
 - Exports TXT and CSV timetable reports and saves a classroom-request draft without sending it.
-- Includes `tests/ProjectVerification.java` and a manual demonstration plan.
+- Includes automated verification and an interactive manual demonstration plan.
 
 ## Verification
 
-The command in README.md was run against this source snapshot. The latest repeatable result was 17 passed, 0 failed. Interactive scenarios are separately listed in `docs/testing/MANUAL-TEST-PLAN.md` and must be demonstrated by the team before claiming them as completed.
+Command:
+
+```bash
+javac -d out src/*.java tests/ProjectVerification.java
+java -cp out ProjectVerification
+```
+
+Prepared source snapshot: **24 passed, 0 failed** on OpenJDK 21.0.12.1. Interactive scenarios remain pending until performed and evidenced by the team.
+
+## Version-history limitation
+
+The supplied ZIP did not contain `.git` history. This note does not recreate or claim historical `code-v1` through `code-v6` tags or releases. The team must inspect the existing remote repository and create only tags/releases that correspond to genuine commits.

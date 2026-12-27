@@ -1,0 +1,34 @@
+digraph Flow {
+  graph [rankdir=TB, splines=ortho, nodesep=0.3, ranksep=0.38, bgcolor="white", pad=0.25, label="Scheduling Algorithm — Flowchart", labelloc=t, fontsize=20, fontname="Helvetica"];
+  node [shape=box, style="rounded,filled", fillcolor="#EFF6FF", color="#1D4ED8", fontname="Helvetica", fontsize=10, margin="0.13,0.08"];
+  edge [color="#475569", fontname="Helvetica", fontsize=9, arrowsize=0.7];
+  start [shape=oval, label="Start", fillcolor="#DCFCE7", color="#15803D"];
+  load [label="Load courses, instructors, rooms\nand scheduling requests"];
+  validate [label="Validate input records;\nrecord warnings and skip invalid rows"];
+  sessions [label="Create theory/lab sessions\nfor positive weekly hours"];
+  sort [label="Order mandatory fixed requests first;\napply course/session ordering"];
+  next [shape=diamond, label="Unprocessed session\nremaining?", fillcolor="#FEF3C7", color="#B45309"];
+  fixed [shape=diamond, label="Has mandatory\nfixed-time request?", fillcolor="#FEF3C7", color="#B45309"];
+  candidates [label="Enumerate candidate days,\nstart times and eligible rooms"];
+  check [shape=diamond, label="All hard constraints\nsatisfied?", fillcolor="#FEF3C7", color="#B45309"];
+  alt [shape=diamond, label="More candidates\nremain?", fillcolor="#FEF3C7", color="#B45309"];
+  assign [label="Store assignment; apply soft-preference\nscoring / warnings"];
+  unsched [label="Record session as unscheduled\nwith a reason"];
+  advance [label="Move to next session"];
+  output [label="Display timetable, unscheduled sessions\nand warnings; allow export / manual edits"];
+  end [shape=oval, label="End", fillcolor="#DCFCE7", color="#15803D"];
+  start -> load -> validate -> sessions -> sort -> next;
+  next -> fixed [label="Yes"];
+  next -> output [label="No"];
+  fixed -> candidates [label="Yes: only requested time/room"];
+  fixed -> candidates [label="No: search alternatives"];
+  candidates -> check;
+  check -> assign [label="Yes"];
+  check -> alt [label="No"];
+  alt -> candidates [label="Yes"];
+  alt -> unsched [label="No"];
+  assign -> advance;
+  unsched -> advance;
+  advance -> next;
+  output -> end;
+}

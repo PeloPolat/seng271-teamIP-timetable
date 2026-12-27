@@ -155,6 +155,20 @@ public class ConsoleUI {
     System.out.println("Room not found.");
     return;
    }
+   String requiredRoom = data.requiredRooms.get(fixedKey);
+   if (requiredRoom != null && !newRoom.id.equalsIgnoreCase(requiredRoom)) {
+    System.out.println("Change rejected: this session must use room " + requiredRoom + ".");
+    return;
+   }
+   String requiredType = old.session.lab ? "LABORATORY" : "CLASSROOM";
+   if (!newRoom.type.equalsIgnoreCase(requiredType)) {
+    System.out.println("Change rejected: this session requires a " + requiredType + ".");
+    return;
+   }
+   if (newRoom.capacity < old.session.course.students) {
+    System.out.println("Change rejected: room capacity is below the expected student count.");
+    return;
+   }
 
    if (day < 0 || day > 4 || hour < 9 || hour + old.session.duration > 17) {
     System.out.println("Invalid day or time. Assignment was not changed.");

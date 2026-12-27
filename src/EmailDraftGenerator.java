@@ -10,6 +10,7 @@ public class EmailDraftGenerator {
                 w.println("Subject: Request for Additional Classroom / Laboratory Capacity");
                 w.println();
                 w.println("Dear Student Affairs Team,");
+                w.println("This draft has not been sent and requires coordinator review.");
                 w.println();
                 w.println("The following sessions could not be assigned a suitable room:");
                 boolean found = false;
@@ -21,7 +22,9 @@ public class EmailDraftGenerator {
                         w.println("  Session: " + (s.lab ? "Laboratory" : "Theory"));
                         w.println("  Students: " + s.course.students);
                         w.println("  Required room: " + (s.lab ? "Laboratory" : "Classroom"));
-                        w.println("  Duration: " + s.duration + " hour(s)");
+                        w.println("  Requested time: Not assigned; coordinator should propose a suitable day and time.");
+                        w.println("  Duration: " + s.duration + " consecutive hour(s)");
+                        w.println("  Reason: " + reason);
                     }
                 }
                 if (!found) w.println("No unscheduled session was identified as a room-capacity/type shortage in the current run.");
