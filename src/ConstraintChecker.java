@@ -47,18 +47,36 @@ public class ConstraintChecker {
    return false;
   }
 
+// Check room unavailable periods (format: MON 09:00-12:00;TUE 13:00-15:00)
+  for (String unavailable : room.unavailable) {
+   String[] parts = unavailable.trim().split("\\s+");
+   if (parts.length != 2) return false;
+   int unavailableDay = dayIndex(parts[0]);
+   if (unavailableDay < 0) return false;
+   if (unavailableDay != slot.day) continue;
+   String[] times = parts[1].split("-");
+   if (times.length != 2) return false;
+   try {
+    int startHour = parseHour(times[0]);
+    int endHour = parseHour(times[1]);
+    if (startHour >= endHour) return false;
+    if (slot.overlaps(new TimeSlot(unavailableDay, startHour, endHour - startHour))) return false;
+   } catch (RuntimeException e) { return false; }
+  }
+
 // Check instructor unavailable periods
   for (String unavailable : instructor.unavailable) {
 
    String[] parts = unavailable.trim().split("\\s+");
 
    if (parts.length != 2) {
-    continue;
+    return false;
    }
 
    int unavailableDay =
            dayIndex(parts[0]);
 
+   if (unavailableDay < 0) return false;
    if (unavailableDay != slot.day) {
     continue;
    }

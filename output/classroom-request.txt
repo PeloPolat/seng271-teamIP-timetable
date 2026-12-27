@@ -1,6 +1,12 @@
-Subject: Classroom / Laboratory Request
-Dear Coordinator,
-The following sessions could not be scheduled:
-Please advise on additional available rooms.
+To: Student Affairs Office
+Subject: Request for Additional Classroom / Laboratory Capacity
+
+Dear Student Affairs Team,
+
+The following sessions could not be assigned a suitable room:
+No unscheduled session was identified as a room-capacity/type shortage in the current run.
+
+Please advise whether an additional suitable room can be made available.
+
 Best regards,
-Department Timetable Team
+Department Timetable Coordinator

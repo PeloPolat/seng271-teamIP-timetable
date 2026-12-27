@@ -108,8 +108,9 @@ public class ConsoleUI {
   }
 
   try {
-   System.out.print("Select assignment number: ");
+   System.out.print("Select assignment number (0 to cancel): ");
    int index = Integer.parseInt(input.nextLine()) - 1;
+   if (index == -1) return;
 
    if (index < 0 || index >= timetable.assignments.size()) {
     System.out.println("Invalid assignment number.");
@@ -117,6 +118,16 @@ public class ConsoleUI {
    }
 
    Assignment old = timetable.assignments.get(index);
+   System.out.print("Choose action (1=move/change room, 2=remove): ");
+   String action = input.nextLine().trim();
+   if (action.equals("2")) {
+    timetable.assignments.remove(index);
+    timetable.unscheduled.add(old.session);
+    timetable.unscheduledReasons.put(old.session, "Removed manually by coordinator.");
+    System.out.println("Assignment removed and session returned to unscheduled list.");
+    return;
+   }
+   if (!action.equals("1")) { System.out.println("Invalid action."); return; }
 
    System.out.print("New day (1=MON, 2=TUE, 3=WED, 4=THU, 5=FRI): ");
    int day = Integer.parseInt(input.nextLine()) - 1;
@@ -140,6 +151,10 @@ public class ConsoleUI {
     return;
    }
 
+   if (day < 0 || day > 4 || hour < 9 || hour + old.session.duration > 17) {
+    System.out.println("Invalid day or time. Assignment was not changed.");
+    return;
+   }
    TimeSlot newSlot = new TimeSlot(day, hour, old.session.duration);
    timetable.assignments.remove(index);
 
@@ -154,6 +169,8 @@ public class ConsoleUI {
 
     timetable.assignments.add(
             new Assignment(old.session, newRoom, newSlot));
+    timetable.unscheduled.remove(old.session);
+    timetable.unscheduledReasons.remove(old.session);
     System.out.println("Assignment updated successfully.");
    } else {
     timetable.assignments.add(index, old);
